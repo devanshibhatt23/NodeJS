@@ -16,7 +16,8 @@ const PORT = 8000;
 
 app.use(cookieParser());
 
-const { restrictToLoggedInUsers, checkAuth } = require("./middlewares/auth");
+// const { restrictToLoggedInUsers, checkAuth } = require("./middlewares/auth");
+const { checkForAuthentication, restrictTo } = require("./middlewares/auth");
 
 connectMongoDB("mongodb://127.0.0.1:27017/url_shortener")
 .then(() => console.log("MongoDB connected"));
@@ -27,8 +28,14 @@ app.set("views", path.resolve("./views"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.use("/url", restrictToLoggedInUsers, router);
-app.use("/", checkAuth, staticRouter);
+app.use(checkForAuthentication);
+
+// app.use("/url", restrictToLoggedInUsers, router);
+// app.use("/", checkAuth, staticRouter);
+
+app.use("/url", restrictTo(["Normal"]), router);
+app.use("/", staticRouter);
+
 app.use("/user", userRouter);
 
 app.get("/test", async (req,res) => {
