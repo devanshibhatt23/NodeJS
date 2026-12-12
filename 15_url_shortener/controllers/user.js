@@ -32,14 +32,14 @@ async function loginUser(req,res) {
     const token = setUser(User);
 
     // res.cookie("uuid", sessionId);
-    // res.cookie("token", token, {
-    //     domain: "",
-    //     maxAge: 120000,
-    // });
+    res.cookie("token", token, {
+        domain: "",
+        maxAge: 120000,
+    });
     
-    return res.json({ token });
+    // return res.json({ token });
     
-    // return res.redirect("/");
+    return res.redirect("/");
 }
 
 module.exports = {
